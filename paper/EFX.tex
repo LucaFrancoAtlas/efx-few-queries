@@ -1,0 +1,251 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array,xcolor,fancyhdr,microtype}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=22mm,headheight=15pt,headsep=8mm,footskip=11mm]{geometry}
+\definecolor{blue}{HTML}{18324A}
+\definecolor{leaf}{HTML}{006955}
+\definecolor{muted}{HTML}{446075}
+\definecolor{wash}{HTML}{EAF4F0}
+\usepackage[colorlinks=true,urlcolor=leaf,linkcolor=leaf,pdfauthor={Luca Franco},pdftitle={Exact query bounds for EFX with at most two exceptions per agent}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{leaf}FAIR DIVISION\enspace / \enspace EFX}
+\fancyhead[R]{\small\sffamily\color{muted}Luca Franco\quad $\cdot$\quad Research draft}
+\fancyfoot[L]{\small\sffamily\color{muted}30 December 2026}
+\fancyfoot[R]{\small\sffamily\bfseries\color{leaf}\thepage\enspace / \enspace 8}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\AtBeginDocument{\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}}
+\renewcommand{\arraystretch}{1.13}
+\newcommand{\pagehead}[2]{\newpage\pdfbookmark[1]{#1}{pg\thepage}{\color{leaf}\sffamily\bfseries\small #1\par}\vspace{2pt}{\color{blue}\sffamily\bfseries\fontsize{20}{23}\selectfont #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\color{leaf}\sffamily\bfseries\large #1\par}\nopagebreak}
+\newcommand{\st}[1]{\par\begingroup\setlength{\fboxsep}{8pt}\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\endgroup\par}
+\newcommand{\lead}[1]{\textbf{\color{blue}#1.}\enspace}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\miss}{N}
+\raggedbottom
+\begin{document}
+\pdfbookmark[1]{Results and model}{first}
+{\sffamily\bfseries\color{blue}\fontsize{25}{29}\selectfont
+Exact query bounds for EFX with at most two exceptions per agent\par}
+\vspace{3pt}
+{\large\sffamily\color{leaf} Luca Franco\par}
+\vspace{6pt}
+Suppose each agent values all but at most two goods at a personal maximum. How much information does a fair allocation require? We give three one-round constructions with the same optimal cost of $2n-2$ answers. The general plans use three classes per matching row. The case of two remaining triples requires an extra step. Six goods must be reserved so that both triples are safe and every other agent can still receive a pair.
+\sub{Model}
+Let $M$ contain $m$ indivisible goods. Each of $n\ge2$ agents has fixed positive additive values $v_i$ with known maximum $H_i$. At most two goods have value below $H_i$ for agent $i$. These exceptional values can differ, and exception sets may overlap arbitrarily across agents. A complete allocation is a labelled partition $(A_i)_{i=1}^n$ of $M$. Envy-freeness up to any good (EFX) requires
+\[
+ v_i(A_i)\ \ge\ v_i(A_j\setminus\{g\})\qquad (i\ne j,\ g\in A_j).
+\]
+A query names one agent and a subset $X\subseteq M$. A \emph{binary} query asks whether every good in $X$ has value $H_i$. A \emph{sum} query returns $v_i(X)$, so it can simulate this binary test. We count individual truthful answers in the worst case over inputs, for deterministic protocols. In one round all queries are fixed before any reply arrives. The allocation may depend on all replies.
+\sub{Exact worst-case minima}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllllr@{}}
+\toprule
+Result & Goods & Range & Rounds & Access & Answers\\\midrule
+Theorem 1 & $2n+1$ & $n\ge4$ & One & Binary or sums & $2n-2$\\
+Theorem 2 & $3n+1$ & $n\ge4$ & One & Binary or sums & $2n-2$\\
+Theorem 3 & $2n+2$ & $n\ge3$ & One & Sums & $2n-2$\\
+Theorem 4 & $2n+s$ & $n\ge3,\ 2\le s\le n$ & Adaptive & Binary & $2n-s$\\
+ & $6$ & $n=2$ & Adaptive & Binary & $3$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Theorem 1 is analytic throughout. Theorems 2 and 3 use finite checks for $n=5,6$ and $3\le n\le7$, respectively. Their general constructions are analytic for $n\ge7$ and $n\ge8$. Theorem 4 is analytic. The one-round binary complexity for $2n+2$ remains open here.
+\sub{Scope and disclosure}
+For additive goods, the general existence of EFX allocations is open for four or more agents, and it fails for submodular valuations with three agents and eight goods [5]. Under the two-exception promise and for the sizes above, the constructions below always produce an EFX allocation.
+
+For this precise model, we are not aware of earlier work establishing these three one-round bounds together. The cost counts answers irrespective of the number of goods named.
+
+The author directed the project and contributed its starting ideas, group queries and simultaneous replies. The proofs and programs were largely produced by AI systems (ChatGPT and Claude), which also checked each other's work with separately written implementations. No expert has reviewed the results yet.
+
+\pagehead{COMMON LEMMAS}{What an EFX allocation must reveal}
+Write $H$ for the observing agent's maximum. A good worth $H$ is \emph{top} for that agent. A set of top goods is \emph{clean}. The loss on $X$ is $\Delta(X)=|X|H-v(X)$.
+\sub{Bundle sizes}
+Sizes differ by at most one. If one bundle has $k$ goods and another has at least $k+2$, remove a least-valued good from the latter as viewed by the former's owner. At most one exception remains there, so the remaining value exceeds $kH$ by positivity. This contradicts EFX, including when $k=0$.
+
+\lead{Pairs and triples} For $m=2n+s$ with $1\le s\le n$, there are $n-s$ pairs and $s$ triples. Each pair must be clean for its owner. An exception in a pair leaves at most one exception in any triple, which can retain two top goods after one deletion.
+
+For $s=1$, the sole triple needs no restriction. Its owner has at least one top good and compares against single goods. For $s\ge2$, each triple must be worth at least $2H$ to its owner. If it is worth less, it contains both exceptions, so another triple retains two top goods. Conversely, these requirements suffice because a competing bundle retains at most two goods. We call two exceptions \emph{critical} if their combined loss exceeds $H$. Thus a triple is safe for $s\ge2$ precisely when it contains no critical pair for its owner.
+
+\lead{Triples and a four-good bundle} For $m=3n+1$, every one of the $n-1$ triples must be clean for its owner. Otherwise the four-good bundle could retain three top goods. This condition suffices. The last owner has at least two top goods and compares against at most two goods.
+\sub{An adversary for adaptive sum queries}
+Give each agent exactly two exceptions of value $H/5$, with independent locations. Empty and full sums convey no location information. On the first proper nonempty query to an agent, answer with one exception on each side. At the next such query fix any placement consistent with the earlier replies and use it thereafter.
+
+After at most one answer from an agent, every good remains a possible exception for that agent. Thus a compulsory clean bundle costs at least two answers. When $s\ge2$, an unqueried agent cannot receive a triple either, since both exceptions could be placed inside it. These changes preserve all replies, even if the protocol assigns roles only at the end. Counting the necessary answers at that leaf gives
+\[
+\begin{array}{ll}
+2(n-1) & \text{for } 2n+1 \text{ or } 3n+1,\\
+2(n-s)+s=2n-s & \text{for } 2n+s,\quad 2\le s\le n.
+\end{array}
+\]
+\sub{Two tests and a matching}
+Partition the goods into three classes per row and test the first two. Choose a clean class by taking the first affirmative class, or the third class after two negatives. Two negatives locate an exception in each tested class. If each row needs $d$ goods, make $d$ copies of the row. By Hall's theorem [1], distinct goods can be assigned if every $k$ chosen rows together see at least $dk$ goods. Any subset of copies uses at most the full demand of its represented rows.
+
+\pagehead{THEOREM 1 AND THE SHARED CONSTRUCTION}{One unqueried agent receives a triple}
+\st{\textbf{Theorem 1.} For $2n+1$ goods and $n\ge4$, the exact one-round cost is $2n-2$ binary queries. The same minimum holds for sum queries.}
+\sub{One rule for three families}
+Number $h$ rows and their disjoint blocks $P_0,\ldots,P_{h-1}$ from zero. Each block has goods labelled $0$ and $1$, with one label repeated in the three-good case. Add a set $C$ of common goods and two distinct goods $a_0,a_1$ called anchors. The following table specifies the general constructions. Smaller bases appear on pages 4 and 7.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llllll@{}}
+\toprule
+Goods & Rows & Range & Block labels & $|C|$ & Outside the matching\\\midrule
+$2n+1$ & $h=n-1$ & $h\ge3$ & $0,1$ & $1$ & One triple\\
+$3n+1$ & $h=n-1$ & $h\ge6$ & $0,1,1$ & $2$ & One bundle of four\\
+$2n+2$ & $h=n-2$ & $h\ge6$ & $0,1$ & $4$ & Two protected triples\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For $i\ne j$ put $e_{ij}=[i<j]\oplus[|i-j|=1]$, with brackets denoting truth bits and $\oplus$ addition modulo two. Thus $e_{ij}\ne e_{ji}$. Row $i$ has a short class and two long classes
+\[
+ S_i=P_i\cup C,\qquad
+ L_i(b)=\{a_b\}\cup\bigcup_{j\ne i}\{x\in P_j:\operatorname{label}(x)=b\oplus e_{ij}\},\qquad b\in\{0,1\}.
+\]
+Test $S_i$ and $L_i(0)$. Every column contains both bits off its diagonal. For interior columns use the two neighbours. At the ends use distances one and two. A pair row needs two goods from its chosen class, and a triple row needs three.
+\sub{Why only two selected blocks can be deficient}
+Consider any group with $p$ short and $q\ge2$ long choices. For each block $P_j$ indexed by a long row, every other long row hits one label. If only one label $u_j$ is hit, call this block deficient. Two deficient indices $i,j$ satisfy
+\[
+ (b_i\oplus u_i)\oplus(b_j\oplus u_j)=e_{ji}\oplus e_{ij}=1 .
+\]
+Thus $b_i\oplus u_i$ differs across every pair of deficient indices. Three indices would require three pairwise different bits. Hence at most two such blocks are deficient. If all $b_i$ agree, two deficient blocks have opposite hit labels.
+\sub{Proof of Theorem 1}
+Short rows cover $2p$ block goods and, if $p>0$, one common good. This suffices for $q=0$. For $q=1$ the anchor supplies the other good if $p>0$, and otherwise the long class alone has size $h$.
+
+For $q\ge2$ at most two goods are missing from the $q$ long blocks. If $p>0$, the common good and an anchor compensate. If $p=0$ and $q<h$, an omitted block contributes at least one good in addition to the anchor. If $q=h$, mixed bits give both anchors, while constant bits cover every block by the column property. This proves Hall's bound $2(p+q)$. The last agent receives the unused triple. The lower bound on page 2 gives equality.\done
+
+\pagehead{THEOREM 2}{One unqueried agent receives four goods}
+\st{\textbf{Theorem 2.} For $3n+1$ goods and $n\ge4$, exactly $2n-2$ binary queries are needed in one round. The same minimum holds for sum queries.}
+\sub{Two column facts for both remaining proofs}
+Assume $h\ge6$. For $i<j$ put $d=j-i$. Outside rows $i,j$ the number of differing entries is
+\[
+ [i>0]+[j<h-1]+
+ \begin{cases}0&d=1,\\1&d=2,\\d-3&d\ge3.\end{cases}
+\]
+Outside the interval only the immediate exterior neighbours contribute. Inside, a single middle row differs when $d=2$. For $d\ge3$ all interior rows except the two boundary neighbours differ. The count lies between $1$ and $h-3$. Hence there is both agreement and disagreement. In particular these columns cannot have constant XOR there.
+
+Off its diagonal, column $j$ has ones in rows $0,\ldots,j-2$ and in row $j+1$ if present. Its weight is $1$ at $j=0$, $j$ in the interior, and $h-2$ at $j=h-1$. Thus it becomes constant after omitting a further row $t$ precisely for
+\[
+ (j,t)=(0,1),\ (1,2),\ (h-2,h-3),\ (h-1,h-2)
+\]
+with constants $0,0,1,1$. The four omitted rows are distinct and no pair occurs in reverse.
+\sub{Proof for $h=n-1\ge6$}
+Use page 3 with labels $0,1,1$. We need $3(p+q)$ goods. For $q=0$ the short blocks suffice. For $q=1$ use two common goods and the anchor when $p>0$, or the long class of size at least $h$ otherwise.
+
+For $q\ge2$ the $q$ long blocks lack at most four goods. For constant bits they lack at most three, since two deficient blocks miss opposite labels. Hence two common goods and the available anchors suffice for $p>0$. With $p=0$, two omitted blocks contribute at least two goods, as does a single fully covered omitted block.
+
+If the sole omitted block $t$ is deficient, no selected block $j$ can be deficient. Otherwise columns $t,j$ would have constant XOR outside their two rows. With no omission the same argument leaves at most one deficient block. Mixed bits then give two anchors, while constant bits cover every block. Hall supplies clean triples and the last agent takes the remaining four goods.
+\sub{Finite bases for $h=3,4,5$}
+For $h=3$ take as columns all ternary words of length three with an odd number of zeroes. For $h=4,5$ truncate \texttt{1102101022020120012} to $3h+4$ digits, then use its first $h$ cyclic left shifts including shift zero. Each row partitions by digit and tests digits 0 and 1.
+
+Over all $4^h$ patterns in $\{*,0,1,2\}^h$, omit stars and count columns matching a selected digit in at least one row. The minima for $k=1,\ldots,h$ are $(4,7,9)$, $(5,8,10,12)$ and $(6,10,12,13,15)$ respectively, all at least $3k$. For $h=3$ one can also count directly. Class sizes are $5,4,4$, two classes intersect in at most two, and among eight words avoiding three choices at most four have odd zero count by toggling a permitted zero. Page 2 gives optimality.\done
+
+\pagehead{THEOREM 3}{Two agents each report one sum}
+\st{\textbf{Theorem 3.} For $2n+2$ goods and $n\ge3$, the exact one-round cost is $2n-2$ sum queries. For $n\ge8$ the following direct construction works.}
+Put $h=n-2\ge6$. Use the pair blocks on page 3 and write $C=U\cup D$ with $U=\{c_1,c_2\}$, $D=\{c_3,c_4\}$. Every good outside $C$ has a type given by its label, with $a_b$ of type $b$. Each pair row uses two queries. Agent $T_1$ reports the sum on $X_1=U\cup\{\text{type 1 goods}\}$ and $T_2$ on $X_2=U\cup\{\text{type 0 goods}\}$. This costs $2h+2=2n-2$.
+\sub{From losses to triples}
+Each individual loss is strictly less than $H$. If there is a critical pair, it accounts for both exceptions. The following category therefore gives its exact count in the queried set. The last column prevents the triple from containing that pair. In the absence of a critical pair every triple works.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}clcl@{}}
+\toprule
+Category & Loss on $X$ & Critical endpoints in $X$ & Sufficient condition on the triple\\\midrule
+0 & $\Delta(X)=0$ & 0 & At least two in $X$\\
+1 & $0<\Delta(X)\le H$ & 1 & All in $X$ or all outside $X$\\
+2 & $\Delta(X)>H$ & 2 & At least two outside $X$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+We must reserve six goods $R$ splitting into such triples. Let $W(I)$ be all goods missed by the clean classes chosen by a nonempty group $I$ of $h-j$ rows. The remaining $2h$ goods support the pairs exactly when
+\[
+ |W(I)\setminus R|\le 2j \qquad(0\le j<h). \tag{1}
+\]
+Indeed the available union has size $2h-|W(I)\setminus R|$. The empty group has no demand.
+\sub{Counting missed goods}
+Write $\miss(I)=W(I)\setminus C$ for the missed typed goods and $F$ for this set over all rows. In a group containing a long row, at most two goods are missed in blocks of its long rows by page 3. With a single long row its own block is missed in full. At most one good per omitted block is missed. Exactly one anchor is missed if the long bits are constant, and none otherwise. Hence $|\miss(I)|\le 3+j$. In particular $|F|\le3$ even with no long rows, when $F$ consists of both anchors.
+
+\lead{Groups consisting entirely of long rows} If $j=0$, then $|F|\le1$. Constant bits cover every block. Mixed bits allow at most one deficient block by column separation on page 4. For $1\le j<h$ we claim $|\miss(I)|\le2j$. The general bound handles $j\ge3$.
+
+For $j=1$, a deficient omitted block precludes any deficient selected block by separation. With mixed bits this suffices. With constant bits the omitted column is mixed off its diagonal, and at most one selected column can become constant on deleting the omitted row. For $j=2$ mixed bits already give at most four misses. With constant bits both omitted blocks cannot be deficient, since this would require a reversed pair in the list on page 4. Thus there are at most two internal misses, one external miss and one anchor.
+
+\pagehead{THEOREM 3 / RESERVATION}{Choosing six goods for all nine replies}
+Use typed goods from the anchors and the blocks of the $q$ long rows in the full profile. If $q=0$, allow any block. This pool contains $F$. It has at least two goods of each type, since for $q\ge1$ it contains $q+1$ of each. If $|F|=3$, its types include both 0 and 1. Three misses require constant bits and two internal misses of opposite types, including the case of one long row whose whole block is missed.
+
+\lead{When $|F|\ge2$} Extend $F$ to two goods of each type from the pool. Add one $U$ and one $D$, except for categories $(1,1)$, when both common goods come from $U$.
+
+\lead{When $|F|\le1$} Take all four common goods and two typed goods $z,y$. If $F$ is a singleton, take its element as $z$. If $F$ is empty, both bits occur and $q\ge3$, since zero, one or two long rows leave at least two typed goods uncovered. In this empty case choose a most frequent long bit $b$ (zero on a tie) and put $z=a_{1-b}$.
+
+Choose $y$ distinct from $z$, of opposite type unless the categories are $(1,1)$, when the types must agree. There is one extra rule when $F$ is empty and exactly two long rows have bit $b$. Among the rows of bit $1-b$ there are then one or two. In their own blocks take $y$ missed by all of those rows. With one row its whole block is missed. With two, their union misses one good in each of their two blocks. The missing types differ by page 3.
+\sub{An explicit split}
+Each entry gives $T_1$'s triple followed by $T_2$'s triple. Repeated symbols denote distinct goods. Digits denote types, and $U,D$ denote membership in the respective common sets. The middle entry in the second column uses the common type of $z,y$.
+\begin{center}
+\begin{tabular*}{0.94\linewidth}{@{\extracolsep{\fill}}ccc@{}}
+\toprule
+$(k_1,k_2)$ & $|F|\le1$ & $|F|\ge2$\\\midrule
+$(0,0)$ & $1UD\,/\,0UD$ & $011\,/\,0UD$\\
+$(0,1)$ & $0UU\,/\,1DD$ & $11D\,/\,00U$\\
+$(0,2)$ & $01U\,/\,UDD$ & $01U\,/\,01D$\\
+$(1,0)$ & $0DD\,/\,1UU$ & $11U\,/\,00D$\\
+$(1,1)$ & $0DD\,/\,0UU$ or $1UU\,/\,1DD$ & $11U\,/\,00U$\\
+$(1,2)$ & $1UU\,/\,0DD$ & $00D\,/\,11U$\\
+$(2,0)$ & $01D\,/\,UUD$ & $01D\,/\,01U$\\
+$(2,1)$ & $1DD\,/\,0UU$ & $00U\,/\,11D$\\
+$(2,2)$ & $0UD\,/\,1UD$ & $001\,/\,1UD$\\\bottomrule
+\end{tabular*}
+\end{center}
+The two tests see symbols $\{1,U\}$ and $\{0,U\}$ respectively. Counting these in each triple verifies the rules on page 5.
+\sub{Pure groups satisfy (1)}
+A group of $k$ short rows covers $2k+4$ goods. For $q>0$ only common goods are reserved from this union. For $q=0$ both anchors are reserved. In either case at most four goods are lost. For long-only groups and $j\ge1$, page 5 bounds typed misses by $2j$. Any common goods left outside $R$ number at most $|F|$, and $F\subseteq\miss(I)\cap R$. This proves (1). For $j=0$, all typed misses belong to $F$ and an all-long profile reserves all of $C$.
+
+\pagehead{THEOREM 3 / COMPLETION}{Why the same six goods protect every group}
+A mixed group contains both short and long rows, so it covers $C$. Call the goods in $\miss(I)\setminus F$ fresh misses. Only these can violate (1), since $F\subseteq R$. No further check is needed at $j=0$ or $j\ge3$. Omitting only short rows adds at most one miss per omitted block. When just one long row $t$ is omitted, its own block gains no fresh miss, since that row never covered it and other short rows do not touch it.
+\sub{A. One omission}
+A violation requires three fresh misses after removing a long row $t$. At most two are internal, so one is a newly missing anchor. All remaining long rows have the same bit, and $t$ has the other bit. The other two fresh misses are in distinct remaining long blocks $i,k$, since $t$ covered both and hits only one good per block. They have opposite types by page 3. Thus $e_{ti}\ne e_{tk}$, so $e_{it}\ne e_{kt}$. Rows $i,k$ cover both goods of $P_t$. All the misses are fresh, proving $F=\varnothing$.
+\sub{B. Two omissions}
+A violation requires five fresh misses. The bound $3+j=5$ forces $F=\varnothing$, a missing anchor, two internal misses and a miss in each omitted block. Both omitted rows must be long, since a sole omitted long row cannot create a miss in its own block.
+
+\lead{Simultaneous protection} In either case one hit suffices. If the remaining long bit is $b$, the reserved $z$ is the missing anchor. Otherwise all rows with bit $b$ were omitted. As $q\ge3$, there are at least two of them. Hence this is B, with exactly two such rows and $q=3$ or $4$. There is only one possible group after deleting those rows. The special choice of $y$ on page 6 hits a missing good of this group. This proves (1) for every group and completes the construction for $n\ge8$.
+\sub{Finite bases for $3\le n\le7$}
+For $h=2,3,4,5$, the following lines contain $h$ ternary rows followed by the two binary tests, with 1 denoting membership. Test digits 0 and 1 in each ternary row.
+\begin{center}\small\ttfamily
+\begin{tabular}{@{}ll@{}}
+2 & 2202010011 0022101012 \quad 1010110001 0101001011\\
+3 & 110212201002 011220202011 201011102202 \quad 110000111001 011011110000\\
+4 & 21200201210101 02012212110001 21020201021011 10220012012110\\
+  & 01111011100000 00100011110110\\
+5 & 1221201122010020 1012112201001022 1020102110122022\\
+  & 0000111002220122 0120120020222001 \quad 1000011110100110 0010010100010110\\
+\end{tabular}
+\end{center}
+For every class choice and category pair, give each pair row two slots in its class. Categories 0 and 2 require two slots on the indicated side and one free slot. For category 1 try three slots on either side. A complete matching exists for each of the $81+243+729+2187$ cases, with witnesses supplied.
+
+For $h=1$, number the goods $0$ to $7$. Ask $A$ about $012$, $B$ about $345$, and $C$ about $01$ and $34$. Digits name individual goods. For each agent list $1+8+2\binom82=65$ types by exception set and criticality. A test has category 0 if clean, 2 if it contains a critical pair, and 1 otherwise. For each of 54 joint replies, try all labelled partitions of sizes $2,3,3$ in any order. Keep pairs clean for all compatible types and triples avoiding each compatible critical pair. All replies admit a partition. This finite check and page 2 complete the proof.\done
+
+\pagehead{THEOREM 4 / ADAPTIVE QUERIES}{The binary cost when queries can adapt}
+\st{\textbf{Theorem 4.} With $2n+s$ goods, $2\le s\le n$, the exact adaptive binary cost is $2n-s$ for $n\ge3$. For two agents and six goods the cost is three.}
+For a pair, test two of three available disjoint pairs. An affirmative pair is clean, and two negatives certify the third pair. The procedures below always leave at least six goods at such a step.
+\sub{At least three triples}
+Assign $n-s$ pairs first. On the remaining $3s$ goods test one disjoint pair per agent, leaving $s$ singles. With no rejection, add one single per pair. With one rejection, give that agent three singles and distribute the remaining $s-1$ goods among affirmative agents. With two or more rejections, rotate the rejected pairs among their agents and give everyone a single. Each rejecting agent receives a triple outside its rejected pair and thus at least two top goods. This uses $2(n-s)+s$ answers.
+\sub{Two triples}
+Assign $n-3$ pairs and leave eight goods for $A,B,C$. Ask $A$ about two disjoint pairs. If the replies agree, either the tested or the untested four are clean for $A$. Call those $abcd$ and the rest $xyzw$. Ask $B$ about $ax$ and $C$ about $by$.
+
+If the replies differ, write $ab$ for the clean pair, $xy$ for the rejected pair and $cdef$ for the rest. Ask $B$ about $ax$. Ask $C$ about $bc$ on a yes from $B$ and $cd$ on a no. The table gives bundles in agent order. Each pair is clean. Each triple contains a clean pair or avoids a rejected test for that agent. The cost is $2(n-3)+4$.
+\begin{center}\small
+\begin{tabular*}{.84\linewidth}{@{\extracolsep{\fill}}ccccccc@{}}
+\toprule
+$B,C$ & \multicolumn{3}{c}{Replies of $A$ agree} & \multicolumn{3}{c}{Replies of $A$ differ}\\\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Y,Y & $cd$ & $axz$ & $byw$ & $def$ & $ax$ & $bcy$\\
+Y,N & $bc$ & $axy$ & $dzw$ & $bcf$ & $ax$ & $dey$\\
+N,Y & $ac$ & $dzw$ & $byx$ & $ab$ & $efy$ & $cdx$\\
+N,N & $ab$ & $cyz$ & $dxw$ & $ab$ & $cdy$ & $efx$\\\bottomrule
+\end{tabular*}
+\end{center}
+\sub{Six goods}
+Two tests would require one per agent by page 2. On that hard family, a yes to a first test $Q$ of size at most one leaves two possible exceptions in every triple. Otherwise answer no. Any pair meeting $Q$ could be critical, forcing $A$ to avoid $Q$ and $B$ to take all of it. An empty test for $B$ fails. A no to any nonempty test $P$ forces $B$ to avoid $P$, so $P\cap Q=\varnothing$. But then a yes allows both exceptions inside $Q$.
+
+Three suffice. $A$ tests one half and on a no tests the other. Two negatives make both halves safe for $A$. Then $B$ tests one half, taking it on yes and the other on no. Otherwise let $abc$ be clean for $A$ and $xyz$ the rest. $B$ tests $abx$, taking $axz$ on yes and $cyz$ on no. The complement contains two clean goods for $A$.\done
+\sub{Related work and references}
+{\footnotesize\setlength{\parskip}{1pt}
+[1] P. Hall (1935). \href{https://doi.org/10.1112/jlms/s1-10.37.26}{On Representatives of Subsets}. J. London Math. Soc. 10, 26--30.\par
+[2] H. Oh, A. D. Procaccia and W. Suksompong (2021). \href{https://doi.org/10.1137/20M1313349}{Fairly Allocating Many Goods with Few Queries}. SIAM J. Discrete Math. 35. Theorem 3.5 gives a linear EFX lower bound for two identical additive agents.\par
+[3] G. Amanatidis et al. (2021). \href{https://doi.org/10.1016/j.tcs.2021.02.020}{Maximum Nash welfare and other stories about EFX}. Theor. Comput. Sci. 863, 69--85. Their two-value result concerns a different restriction on values.\par
+[4] A. Filos-Ratsikas, G. Kalantzis and A. A. Voudouris (2026). \href{https://arxiv.org/abs/2602.08714}{Approximate-EFX Allocations with Ordinal and Limited Cardinal Information}. They study approximation given rankings and additional queries.\par
+[5] H. Akrami, S. Mackenzie, A. Mayorov, K. Mehlhorn, S. Srinivas, M. Suzuki and C. Weidenbach (2026). \href{https://arxiv.org/abs/2604.18216}{EFX Need Not Exist}. arXiv:2604.18216.\par}
+\end{document}

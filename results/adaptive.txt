@@ -1,0 +1,4 @@
+8 goods, profiles 50653 leaves 16 OK
+6 goods, profiles 484 depth-two second tests 7680 winning roots 0
+Rotation for s=3..11, reply words 4088 OK
+PASS adaptive

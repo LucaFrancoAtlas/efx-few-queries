@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+groups/groups
+*.aux
+*.log
+*.out

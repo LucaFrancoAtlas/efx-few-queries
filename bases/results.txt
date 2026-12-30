@@ -1,0 +1,10 @@
+3n+1  h=3  partial=64  minima(k=1..h)=[4, 7, 9]
+3n+1  h=4  partial=256  minima(k=1..h)=[5, 8, 10, 12]
+3n+1  h=5  partial=1024  minima(k=1..h)=[6, 10, 12, 13, 15]
+2n+2  h=1  transcripts=54  types=65  EFX comparisons=15513
+Pair recipient forced by category information at 0101=A and 1010=B
+2n+2  h=2  class and category choices=81
+2n+2  h=3  class and category choices=243
+2n+2  h=4  class and category choices=729
+2n+2  h=5  class and category choices=2187
+PASS. Verified 3294 complete allocations for 2n+2.
